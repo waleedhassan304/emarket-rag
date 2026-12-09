@@ -1,0 +1,82 @@
+{% extends "brand_portal_ui/base.html" %}
+
+{% block title %}Products - Brand Portal{% endblock %}
+
+{% block content %}
+  <h1>Products</h1>
+
+  {% if unavailable_reason %}
+    <div class="notice">
+      <strong>Ingestion temporarily unavailable.</strong>
+      <p>{{ unavailable_reason }}</p>
+      <p class="muted">Product submission is disabled until the vector store is reachable again.</p>
+    </div>
+  {% endif %}
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="{% url 'brand_portal_ui:products' %}">
+    {% csrf_token %}
+    {{ formset.management_form }}
+
+    {% if formset.non_form_errors %}
+      <div class="error">{{ formset.non_form_errors }}</div>
+    {% endif %}
+
+    {% for form in formset %}
+      <fieldset>
+        <legend>Product {{ forloop.counter }}</legend>
+
+        {% if form.errors %}<div class="error">{{ form.errors }}</div>{% endif %}
+
+        {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+
+        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+        {{ form.name }}
+
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+        {{ form.description }}
+
+        <label for="{{ form.category_path.id_for_label }}">{{ form.category_path.label }}</label>
+        {{ form.category_path }}
+
+        <label for="{{ form.external_key.id_for_label }}">{{ form.external_key.label }}</label>
+        {{ form.external_key }}
+
+        <label for="{{ form.in_stock.id_for_label }}">{{ form.in_stock.label }}</label>
+        {{ form.in_stock }}
+
+        <label for="{{ form.attributes.id_for_label }}">{{ form.attributes.label }}</label>
+        {{ form.attributes }}
+      </fieldset>
+    {% endfor %}
+
+    <button type="submit" class="primary">Submit products</button>
+  </form>
+
+  <h1>Recent ingestion runs</h1>
+  {% if recent_runs %}
+    <table>
+      <thead>
+        <tr>
+          <th>Run</th>
+          <th>Status</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for run in recent_runs %}
+          <tr>
+            <td><a href="{% url 'brand_portal_ui:run_status' run.id %}">{{ run.id }}</a></td>
+            <td>{{ run.status }}</td>
+            <td>{{ run.created_at }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No ingestion runs yet.</p>
+  {% endif %}
+{% endblock %}

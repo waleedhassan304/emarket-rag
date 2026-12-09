@@ -1,0 +1,900 @@
+{
+  "pbtResults": {
+    "10.3 Property 3 — import upsert by dedup tuple (`apps/catalog/tests`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1788094392292
+    },
+    "10.1 Property 1 — category path resolution (`apps/catalog/tests`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1788094458195
+    },
+    "10.5 Property 5 — deterministic idempotent vector id (`apps/ai_service/tests`)": {
+      "status": "passed",
+      "lastRunTimestamp": 1788094495997
+    }
+  },
+  "executionHistory": {
+    "Requirements reviewed and approved": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089505523
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095744087
+      }
+    ],
+    "Design reviewed and approved": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089505639
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095744496
+      }
+    ],
+    "Dependencies available (connection layer from `sandbox-dev`: `embedding_model`, `vector_store_available()`, `search_ids_by_prefix`, `get_storage_client()`, `get_bucket()`; `google-cloud-aiplatform`, `langchain-google-vertexai`, `google-cloud-storage`, `google-cloud-datastore` already in `requirements.txt`; `django-celery-beat` `DatabaseScheduler`; Redis broker)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089505789
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095746854
+      }
+    ],
+    "1.1 Create `Category` model in `apps/catalog/models.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089505911
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089522753
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089638450
+      }
+    ],
+    "1.2 Create `Product` model in `apps/catalog/models.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089506013
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089639476
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089759767
+      }
+    ],
+    "1.3 Create `IngestionRun` model in `apps/ai_service/models.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089506249
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089764776
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090054521
+      }
+    ],
+    "1.4 Generate and apply migrations": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089506551
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090055219
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090638403
+      }
+    ],
+    "2.1 Create `CategorySerializer` and `ProductSerializer` in `apps/catalog/serializers.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089506707
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090643026
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091109724
+      }
+    ],
+    "2.2 Create `CategoryViewSet` and `ProductViewSet` in `apps/catalog/views.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089506840
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091118458
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091538103
+      }
+    ],
+    "2.3 Register router in `apps/catalog/urls.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089506996
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091869941
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091946200
+      }
+    ],
+    "2.4 Create `CatalogImportService` in `apps/catalog/services.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089507101
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091119815
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091536056
+      }
+    ],
+    "2.5 Create import endpoint `POST /api/v1/catalog/import/` in `apps/catalog/views.py` + `urls.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089507213
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091544454
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091867146
+      }
+    ],
+    "3.1 Create `CatalogExtractor` in `apps/ai_service/extractor.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089507352
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090644357
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091111107
+      }
+    ],
+    "3.2 Create embedding helper in `apps/ai_service/embedder.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089507483
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091120779
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091536955
+      }
+    ],
+    "3.3 Create `BatchFormatter` in `apps/ai_service/batch_formatter.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089507647
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090645766
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091112237
+      }
+    ],
+    "3.4 Create GCS uploader in `apps/ai_service/gcs_uploader.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089507757
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090646584
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091113413
+      }
+    ],
+    "3.5 Create `IndexUpdater` in `apps/ai_service/index_updater.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089507890
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091122075
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091534813
+      }
+    ],
+    "4.1 Implement `run_catalog_ingestion(run_id, run_type, brand_account_id=None)` as a `RetryableTask`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508006
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091951195
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092109400
+      }
+    ],
+    "4.2 Implement `import_catalog_file(brand_account_id, outlet_id, file_ref, fmt)` as a `RetryableTask`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508120
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091545683
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091869693
+      }
+    ],
+    "4.3 Implement `scheduled_catalog_ingestion()` as a `PeriodicTask`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508234
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092110466
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092197659
+      }
+    ],
+    "5.1 Create `IngestionRun` serializer + trigger/status views in `apps/ai_service/views.py`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508343
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092202291
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092359551
+      }
+    ],
+    "5.2 Wire `apps/ai_service/urls.py` routes (`ai/ingestion/runs/...`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508465
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092364998
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092495620
+      }
+    ],
+    "6.1 Register a `django_celery_beat` `DatabaseScheduler` `PeriodicTask` row for `ai_service.tasks.scheduled_catalog_ingestion`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508662
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092366593
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092494494
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508770
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095752824
+      }
+    ],
+    "8.1 Test `Category.category_path()` on nested trees and `top_category()` correctness": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508873
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092504670
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093454169
+      }
+    ],
+    "8.2 Test `Product` model constraints (unique `(brand_account, outlet, external_key)`, defaults)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089508992
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092506061
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093455571
+      }
+    ],
+    "8.3 Test Category/Product CRUD (create/retrieve/update/delete) with org scoping; **409** on category delete with dependents; soft-delete sets `deleted_at` and is excluded from `objects`": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509157
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092507521
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093457016
+      }
+    ],
+    "8.4 Test import create/update dedup on the tuple, per-row error capture, and async dispatch": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509240
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092508941
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093458308
+      }
+    ],
+    "9.1 Test extractor scoping, embedding text, metadata, and deterministic id (pure logic, no external mocks needed)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509342
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092510021
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093945896
+      }
+    ],
+    "9.2 Test embedder gated on `vector_store_available()` (mock `connection.embedding_model.embed_documents`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509484
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093662188
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093947293
+      }
+    ],
+    "9.3 Test batch formatter JSONL schema (`id`, `embedding`, `restricts`, `crowding_tag`) and shard-size boundary (rollover at ≤500 MB)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509647
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093664101
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094188598
+      }
+    ],
+    "9.4 Test GCS URI construction and shard upload (mock `connection.get_bucket`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509731
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093665471
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093948027
+      }
+    ],
+    "9.5 Test index updater batch update called with correct `contents_delta_uri`, LRO success/failure handling, and remove-datapoints on soft-delete (mock `aiplatform`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509862
+      },
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093666897
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094190317
+      }
+    ],
+    "9.6 Test `run_catalog_ingestion` status transitions and honest failure; mock all Vertex/GCS/Celery": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089509977
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094192459
+      }
+    ],
+    "9.7 Test ingestion API 202/404/401/503 and org scoping": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089510100
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094192892
+      }
+    ],
+    "10.1 Property 1 — category path resolution (`apps/catalog/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089510285
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094205432
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094586420
+      }
+    ],
+    "10.2 Property 2 — extraction tenant/outlet scoping (`apps/ai_service/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089510458
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094206847
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094587835
+      }
+    ],
+    "10.3 Property 3 — import upsert by dedup tuple (`apps/catalog/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089510541
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094207596
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094588768
+      }
+    ],
+    "10.4 Property 4 — per-row import error isolation (`apps/catalog/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089510666
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094208985
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094590178
+      }
+    ],
+    "10.5 Property 5 — deterministic idempotent vector id (`apps/ai_service/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089510795
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094210092
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094591259
+      }
+    ],
+    "10.6 Property 6 — restricts always carry tenant scope (`apps/ai_service/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089510944
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094596433
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094953688
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095748136
+      }
+    ],
+    "10.7 Property 7 — delta selection by watermark (`apps/ai_service/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511049
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094597852
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094952629
+      }
+    ],
+    "10.8 Property 8 — honest failure when store unavailable (`apps/ai_service/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511143
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094598992
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094951251
+      }
+    ],
+    "10.9 Property 9 — product soft-delete removes from index (`apps/ai_service/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511275
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094599956
+      },
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094950336
+      }
+    ],
+    "11. Final checkpoint - Run migrations, checks, and full test suite": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511389
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095766766
+      }
+    ],
+    "No diagnostics errors": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511539
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095753770
+      }
+    ],
+    "Organization scoping verified (no cross-brand/outlet leaks)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511660
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095755167
+      }
+    ],
+    "Soft delete behavior verified (`.objects` excludes deleted)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511828
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095756131
+      }
+    ],
+    "Auth tested (IsAuthenticated; 401/403; 404 cross-brand; 503 unavailable)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089511978
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095757476
+      }
+    ],
+    "Celery tasks registered and callable": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089512076
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095763594
+      }
+    ],
+    "django-celery-beat schedule entry present": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089512207
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095764542
+      }
+    ],
+    "All tests passing (`python manage.py test apps.catalog apps.ai_service`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788089512329
+      },
+      {
+        "executionId": "bdc34119-82c0-4ab8-9d39-d78cb7c759b7",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788095765941
+      }
+    ],
+    "1. Define catalog and ingestion data models and generate migrations": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788090638521
+      }
+    ],
+    "3. Implement the extract -> embed -> format -> upload -> upsert pipeline components": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091537037
+      }
+    ],
+    "2. Implement catalog serializers, CRUD views, and routing": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788091946290
+      }
+    ],
+    "4. Implement ingestion and import Celery tasks (route to `ai_processing` queue)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092197780
+      }
+    ],
+    "6. Register the periodic ingestion schedule": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092494576
+      }
+    ],
+    "5. Implement ingestion trigger/status API and routing": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788092495698
+      }
+    ],
+    "8. Catalog unit tests (`apps/catalog/tests`)": [
+      {
+        "executionId": "a5c75011-eaec-415c-9d17-3b0a13cd521f",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788093458440
+      }
+    ],
+    "9. AI service unit / integration tests (`apps/ai_service/tests`)": [
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094193006
+      }
+    ],
+    "10. Property-based tests (Hypothesis, one test per property, ≥100 examples, tagged `# Feature: catalog-batch-ingestion, Property N: ...`)": [
+      {
+        "executionId": "1922953f-9db4-43b5-af2c-25559c1389d2",
+        "chatSessionId": "sess_7d2d5d70-79b6-421a-b3d2-b9e46436f76e",
+        "timestamp": 1788094953763
+      }
+    ]
+  }
+}

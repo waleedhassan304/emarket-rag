@@ -1,0 +1,5 @@
+# Force LF line endings for shell scripts (Docker requires Unix line endings)
+*.sh text eol=lf
+docker/postgres/init/*.sql text eol=lf
+docker/nginx/**/*.conf text eol=lf
+Dockerfile text eol=lf

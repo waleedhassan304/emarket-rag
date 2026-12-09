@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Brand Portal{% endblock %}</title>
+  {% block head %}{% endblock %}
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; color: #1a1a1a; }
+    header { background: #0f172a; color: #fff; padding: 0.75rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
+    header .brand { font-weight: 600; }
+    header nav form { display: inline; margin: 0; }
+    header nav button { background: transparent; border: 1px solid #94a3b8; color: #fff; padding: 0.35rem 0.75rem; border-radius: 4px; cursor: pointer; }
+    main { max-width: 900px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.4rem; }
+    label { display: block; margin: 0.35rem 0 0.15rem; font-weight: 500; }
+    input[type=text], input[type=email], input[type=password], textarea { width: 100%; max-width: 480px; padding: 0.4rem; box-sizing: border-box; }
+    button.primary { background: #2563eb; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-top: 0.75rem; }
+    .error { color: #b91c1c; margin: 0.5rem 0; }
+    .notice { background: #fef3c7; border: 1px solid #f59e0b; padding: 0.75rem; border-radius: 4px; margin: 0.75rem 0; }
+    table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 0.4rem 0.6rem; text-align: left; font-size: 0.9rem; }
+    fieldset { border: 1px solid #cbd5e1; border-radius: 4px; margin-bottom: 1rem; }
+    .muted { color: #64748b; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">Brand Portal</span>
+    {% block nav %}
+      {% if show_logout %}
+      <nav>
+        <form method="post" action="{% url 'brand_portal_ui:logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+      </nav>
+      {% endif %}
+    {% endblock %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

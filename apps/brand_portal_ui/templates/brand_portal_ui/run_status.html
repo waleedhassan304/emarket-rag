@@ -1,0 +1,40 @@
+{% extends "brand_portal_ui/base.html" %}
+
+{% block title %}Run status - Brand Portal{% endblock %}
+
+{% block head %}
+  {% if run.status != "succeeded" and run.status != "failed" %}
+    <meta http-equiv="refresh" content="5">
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <h1>Ingestion run</h1>
+
+  <p><strong>Run:</strong> {{ run.id }}</p>
+  <p><strong>Status:</strong> {{ run.status }}</p>
+
+  {% if run.status != "succeeded" and run.status != "failed" %}
+    <p class="muted">This page refreshes every 5 seconds while the run is in progress.</p>
+  {% endif %}
+
+  <table>
+    <tbody>
+      <tr><th>Extracted</th><td>{{ run.extracted_count }}</td></tr>
+      <tr><th>Embedded</th><td>{{ run.embedded_count }}</td></tr>
+      <tr><th>Upserted</th><td>{{ run.upserted_count }}</td></tr>
+      <tr><th>Removed</th><td>{{ run.removed_count }}</td></tr>
+      <tr><th>Errors</th><td>{{ run.error_count }}</td></tr>
+      <tr><th>Staging URI</th><td>{{ run.staging_uri|default:"-" }}</td></tr>
+    </tbody>
+  </table>
+
+  {% if run.status == "failed" and run.error_detail %}
+    <div class="notice">
+      <strong>Run failed.</strong>
+      <p class="error">{{ run.error_detail }}</p>
+    </div>
+  {% endif %}
+
+  <p><a href="{% url 'brand_portal_ui:products' %}">Back to products</a></p>
+{% endblock %}

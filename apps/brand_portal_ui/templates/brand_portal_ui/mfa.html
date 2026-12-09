@@ -1,0 +1,26 @@
+{% extends "brand_portal_ui/base.html" %}
+
+{% block title %}Verify code - Brand Portal{% endblock %}
+
+{% block content %}
+  <h1>Enter your authentication code</h1>
+  <p class="muted">Enter the 6-digit code from your authenticator app.</p>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {% if form.non_field_errors %}
+    <div class="error">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <form method="post" action="{% url 'brand_portal_ui:mfa' %}">
+    {% csrf_token %}
+
+    <label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+    {{ form.code }}
+    {% if form.code.errors %}<div class="error">{{ form.code.errors }}</div>{% endif %}
+
+    <button type="submit" class="primary">Verify</button>
+  </form>
+{% endblock %}

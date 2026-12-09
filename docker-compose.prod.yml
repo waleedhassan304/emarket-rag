@@ -1,0 +1,74 @@
+services:
+  web:
+    environment:
+      - DJANGO_SETTINGS_MODULE=pulse.settings.production
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    restart: always
+
+  nginx:
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    restart: always
+
+  celery-worker:
+    volumes: []
+    environment:
+      - DJANGO_SETTINGS_MODULE=pulse.settings.production
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    restart: always
+
+  celery-beat:
+    volumes: []
+    environment:
+      - DJANGO_SETTINGS_MODULE=pulse.settings.production
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    restart: always
+
+  postgres:
+    restart: always
+
+  redis:
+    restart: always

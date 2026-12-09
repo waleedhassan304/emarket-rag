@@ -1,0 +1,262 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Emit the full metadata contract in `CatalogExtractor._build_record`": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253981886
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253995231
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254287843
+      }
+    ],
+    "2.1 Extend `BatchFormatter` to carry `page_content` and `metadata`": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982042
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254001891
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254290439
+      }
+    ],
+    "3.1 Implement staged-artifact line parsing that reconstructs the Datastore document": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982152
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254303278
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254399601
+      }
+    ],
+    "4.1 Implement `write_documents(documents)` and `remove_documents(ids)`": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982252
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254424207
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254601566
+      }
+    ],
+    "5.1 Modify `run_catalog_ingestion` to be index-free and embedding-gated": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982366
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254433443
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788255651610
+      }
+    ],
+    "5.2 Verify Path B (`batch_embed_and_ingest`) stays index-free with the wider line": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982490
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788255657236
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788255730319
+      }
+    ],
+    "6. Checkpoint - stage phase complete": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982584
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788255742853
+      },
+      {
+        "executionId": "ea245a79-a977-4f61-a997-601512f700c6",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788257185216
+      }
+    ],
+    "7.1 Implement `push_staged_run` as a `RetryableTask`": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982691
+      },
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788258723531
+      }
+    ],
+    "8.1 Implement `IndexPushRequestSerializer`": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982793
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254002833
+      },
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254290756
+      }
+    ],
+    "9.1 Implement `IndexPushAPIView` and wire the URL": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982886
+      },
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788258728988
+      },
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788258916362
+      }
+    ],
+    "11.1 Run the suite and verify scoping, registration, and green tests": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253982992
+      },
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788258922789
+      },
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788259133795
+      }
+    ],
+    "11.2 Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788253983108
+      },
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788259138212
+      }
+    ],
+    "1. Extend the metadata contract and page_content in the extractor": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254288017
+      }
+    ],
+    "2. Widen the staged JSONL line to be self-contained": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254290564
+      }
+    ],
+    "8. Add the index-push request serializer": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254290885
+      }
+    ],
+    "3. Add the artifact reader / round-trip reconstruction": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254399716
+      }
+    ],
+    "4. Extend `IndexUpdater` with Datastore document operations": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788254601718
+      }
+    ],
+    "5. Convert Path A staging to stop at GCS": [
+      {
+        "executionId": "cc3d8681-2da5-4b8b-a235-d73e1ff8c425",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788255730420
+      }
+    ],
+    "7. Implement the `push_staged_run` index-push Celery task": [
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788258723641
+      }
+    ],
+    "9. Add the index-push API endpoint and route": [
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788258916467
+      }
+    ],
+    "11. Final checkpoint and verification": [
+      {
+        "executionId": "8cf30cfc-c5b1-4e87-bbf1-635adb1201f1",
+        "chatSessionId": "sess_99551d4a-40e3-439f-bf26-9cb03db606d2",
+        "timestamp": 1788259138322
+      }
+    ]
+  }
+}

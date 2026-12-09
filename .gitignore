@@ -1,0 +1,77 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Django
+staticfiles/
+media/
+data/
+*.sqlite3
+db.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+
+# Docker
+docker-compose.override.yml
+
+# Hypothesis
+.hypothesis/
+
+# Graphify (knowledge graph output)
+graphify-out/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Logs
+*.log
+
+# Secrets
+secrets/
+*.pem
+*.key
+keys/*
+!keys/.gitkeep
+Pulse_Brand_Portal_Scope_v2.pdf
+Pulse_Module_Master_V2.md.pdf
+docs/user-stories.rar
+docs/user-stories
+scripts/

@@ -1,0 +1,557 @@
+openapi: 3.0.3
+info:
+  title: Pulse API
+  version: 1.0.0
+  description: |-
+    Pulse — AI-powered two-sided marketplace platform.
+
+    Consumers post purchase intent signals. AI matches them to brand catalogs. Brands respond with offers. Consumers accept in one tap.
+
+    **Authentication**: JWT Bearer token via `Authorization: Bearer <token>`
+
+    **Multi-tenancy**: Brand-scoped endpoints require `X-Brand-ID` header.
+  contact:
+    name: Pulse Development Team
+    email: dev@wertec.com
+  license:
+    name: Proprietary
+paths:
+  /api/v1/auth/device-trust/:
+    post:
+      operationId: auth_device_trust_create
+      description: |-
+        POST/DELETE /api/v1/auth/device-trust/ — Manage trusted devices.
+
+        POST: Register a new trusted device (max 5 active per user).
+        DELETE: Deregister a device by device_id.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: auth_device_trust_destroy
+      description: |-
+        POST/DELETE /api/v1/auth/device-trust/ — Manage trusted devices.
+
+        POST: Register a new trusted device (max 5 active per user).
+        DELETE: Deregister a device by device_id.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/device-trust/{device_id}/:
+    post:
+      operationId: auth_device_trust_create_2
+      description: |-
+        POST/DELETE /api/v1/auth/device-trust/ — Manage trusted devices.
+
+        POST: Register a new trusted device (max 5 active per user).
+        DELETE: Deregister a device by device_id.
+      parameters:
+      - in: path
+        name: device_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+    delete:
+      operationId: auth_device_trust_destroy_2
+      description: |-
+        POST/DELETE /api/v1/auth/device-trust/ — Manage trusted devices.
+
+        POST: Register a new trusted device (max 5 active per user).
+        DELETE: Deregister a device by device_id.
+      parameters:
+      - in: path
+        name: device_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: |-
+        POST /api/v1/auth/login/ — Credential login with brute force protection.
+
+        Consumer users receive tokens directly. Brand/admin users receive an
+        MFA challenge token requiring TOTP verification before tokens are issued.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      description: POST /api/v1/auth/logout/ — Blacklist refresh token and clear cookie.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/mfa/enroll/:
+    post:
+      operationId: auth_mfa_enroll_create
+      description: |-
+        POST /api/v1/auth/mfa/enroll/ — Generate TOTP secret and backup codes.
+
+        Requires JWT authentication. Creates or replaces the user's TOTPDevice.
+        Returns provisioning URI for authenticator app and plaintext backup codes.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/mfa/verify/:
+    post:
+      operationId: auth_mfa_verify_create
+      description: |-
+        POST /api/v1/auth/mfa/verify/ — Verify TOTP code and issue tokens.
+
+        Validates the short-lived mfa_token, verifies the TOTP code (or backup code),
+        and issues JWT tokens on success. Rate-limited to 5 attempts per 15min window.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/auth/refresh/:
+    post:
+      operationId: auth_refresh_create
+      description: |-
+        POST /api/v1/auth/refresh/ — Platform-aware token refresh.
+
+        Reads refresh token from cookie (web) or body (mobile) per X-Client-Type.
+        Validates delivery consistency and detects token reuse/compromise.
+      tags:
+      - auth
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/config/:
+    get:
+      operationId: config_retrieve
+      description: |-
+        GET /api/v1/config/ — Public mobile app configuration endpoint.
+
+        Returns all MobileAppConfig records. If X-App-Version and X-App-Platform
+        headers are present, includes `update_required` boolean indicating whether
+        the client version is below min_supported_version.
+      tags:
+      - config
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /api/v1/devices/register/:
+    post:
+      operationId: devices_register_create
+      description: |-
+        POST /api/v1/devices/register/ — Register or update FCM device.
+
+        JWT required. Upserts device by (user, device_id). Handles token migration
+        when an fcm_token is already registered to another user.
+      tags:
+      - devices
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/notifications/register/:
+    post:
+      operationId: notifications_register_create
+      description: |-
+        POST /api/v1/devices/register/ — Register or update FCM device.
+
+        JWT required. Upserts device by (user, device_id). Handles token migration
+        when an fcm_token is already registered to another user.
+      tags:
+      - notifications
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/rbac/assign/:
+    post:
+      operationId: rbac_assign_create
+      description: POST /api/v1/rbac/assign/ — assign a role to a user.
+      tags:
+      - rbac
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/rbac/me/:
+    get:
+      operationId: rbac_me_retrieve
+      description: GET /api/v1/rbac/me/ — return current user's roles and permissions.
+      tags:
+      - rbac
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/rbac/revoke/:
+    post:
+      operationId: rbac_revoke_create
+      description: POST /api/v1/rbac/revoke/ — revoke a role from a user.
+      tags:
+      - rbac
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/rbac/roles/:
+    get:
+      operationId: rbac_roles_retrieve
+      description: GET /api/v1/rbac/roles/ — list all roles with permissions (platform_admin
+        only).
+      tags:
+      - rbac
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          description: No response body
+  /health/:
+    get:
+      operationId: health_retrieve
+      description: Return health status of all components.
+      tags:
+      - health
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /health/admin/failed-tasks/:
+    get:
+      operationId: health_admin_failed_tasks_list
+      description: 'DLQ API: list, retrieve, retry, resolve failed tasks.'
+      parameters:
+      - in: query
+        name: created_at__gte
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: created_at__lte
+        schema:
+          type: string
+          format: date-time
+      - name: cursor
+        required: false
+        in: query
+        description: The pagination cursor value.
+        schema:
+          type: string
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: queue
+        schema:
+          type: string
+      - in: query
+        name: resolved_at__isnull
+        schema:
+          type: boolean
+      - in: query
+        name: task_name
+        schema:
+          type: string
+      tags:
+      - health
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedFailedTaskList'
+          description: ''
+  /health/admin/failed-tasks/{id}/:
+    get:
+      operationId: health_admin_failed_tasks_retrieve
+      description: 'DLQ API: list, retrieve, retry, resolve failed tasks.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this failed task.
+        required: true
+      tags:
+      - health
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FailedTask'
+          description: ''
+  /health/admin/failed-tasks/{id}/resolve/:
+    post:
+      operationId: health_admin_failed_tasks_resolve_create
+      description: Mark a failed task as resolved.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this failed task.
+        required: true
+      tags:
+      - health
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FailedTask'
+          description: ''
+  /health/admin/failed-tasks/{id}/retry/:
+    post:
+      operationId: health_admin_failed_tasks_retry_create
+      description: Re-enqueue a failed task.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this failed task.
+        required: true
+      tags:
+      - health
+      security:
+      - jwtAuth: []
+      - BearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FailedTask'
+          description: ''
+  /health/live:
+    get:
+      operationId: health_live_retrieve
+      description: Liveness probe — returns 200 if process is running.
+      tags:
+      - health
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /health/ready:
+    get:
+      operationId: health_ready_retrieve
+      description: Readiness probe — returns 200 only if all dependencies healthy.
+      tags:
+      - health
+      security:
+      - BearerAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    FailedTask:
+      type: object
+      description: Serializer for DLQ failed tasks.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        task_name:
+          type: string
+          readOnly: true
+        task_id:
+          type: string
+          readOnly: true
+        args:
+          readOnly: true
+        kwargs:
+          readOnly: true
+        exception_type:
+          type: string
+          readOnly: true
+        exception_message:
+          type: string
+          readOnly: true
+        traceback:
+          type: string
+          readOnly: true
+        queue:
+          type: string
+          readOnly: true
+        retries_exhausted:
+          type: integer
+          readOnly: true
+        correlation_id:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        resolved_by:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        resolved_by_username:
+          type: string
+          readOnly: true
+    PaginatedFailedTaskList:
+      type: object
+      required:
+      - data
+      - meta
+      - errors
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FailedTask'
+        meta:
+          type: object
+          properties:
+            cursor:
+              type: string
+              nullable: true
+            count:
+              type: integer
+              nullable: true
+            next:
+              type: string
+              nullable: true
+              format: uri
+            previous:
+              type: string
+              nullable: true
+              format: uri
+        errors:
+          type: 'null'
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT access token. Obtain via POST /api/v1/identity/auth/login/
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+tags:
+- name: Auth
+  description: Authentication & token management
+- name: Identity
+  description: User profiles, consumer profiles, brand accounts
+- name: RBAC
+  description: Role & permission management
+- name: Intents
+  description: Consumer purchase intent signals
+- name: Catalog
+  description: Products & seller listings
+- name: Offers
+  description: Brand offers & automation
+- name: Transactions
+  description: Payments, refunds & disputes
+- name: Notifications
+  description: Push notifications & real-time events
+- name: Analytics
+  description: Dashboards & metrics
+- name: Gifting
+  description: Gift orders & wishlists
+- name: Subscriptions
+  description: Subscription management & renewals
+- name: Tracking
+  description: Shipping & delivery tracking
+- name: Admin
+  description: Platform administration
+- name: Health
+  description: System health checks

@@ -1,0 +1,212 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "2.1 Add prefix constants and `_read_embeddings_root()` in `apps/ai_service/tasks.py`": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344155719
+      },
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344633922
+      },
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344706866
+      }
+    ],
+    "2.3 Add `build_gcs_truth_set()` with the no-mass-prune safety guard in `apps/ai_service/tasks.py`": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344155972
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345142277
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345203736
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344156142
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345339820
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345379013
+      }
+    ],
+    "4.1 Add the `full_mirror_sync` RetryableTask in `apps/ai_service/tasks.py`": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344156386
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345383703
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345516405
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344156549
+      }
+    ],
+    "6.1 Add `FullMirrorSyncAPIView(APIView)` in `apps/ai_service/views.py`": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344156675
+      }
+    ],
+    "9. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344156791
+      }
+    ],
+    "1. Add the full-mirror trigger source to the IngestionRun model": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344211172
+      },
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344618671
+      }
+    ],
+    "1.1 Write unit test for the new trigger-source constant": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344323763
+      },
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344618524
+      }
+    ],
+    "2.2 Write unit tests for `_read_embeddings_root()`": [
+      {
+        "executionId": "eed6a247-1717-4691-bff3-270b193c9343",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788344712787
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345137785
+      }
+    ],
+    "2. Implement the embeddings-root shard reader and truth-set builder": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345203866
+      }
+    ],
+    "2.4 Write unit tests for `build_gcs_truth_set()`": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345209185
+      },
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345327191
+      }
+    ],
+    "4. Implement the `full_mirror_sync` Celery task": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345516514
+      }
+    ],
+    "4.2 Write unit tests for reconciliation semantics (add + upsert)": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345522227
+      }
+    ],
+    "4.3 Write unit tests for prune and two-store consistency": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345523433
+      }
+    ],
+    "4.4 Write unit tests for the safety guard (abort without prune)": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345524576
+      }
+    ],
+    "4.5 Write unit tests for availability gating and honest failure": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345525999
+      }
+    ],
+    "4.6 Write unit tests for idempotency and observability counts": [
+      {
+        "executionId": "2b28a1e3-256d-4c94-96f0-64c2b0e990ff",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788345526927
+      }
+    ],
+    "6. Implement the FullMirrorSyncAPIView": [
+      {
+        "executionId": "f10b6c46-5bb9-4d21-b5b9-010a43e90ac5",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788346434575
+      }
+    ],
+    "7. Wire the endpoint into URL routing": [
+      {
+        "executionId": "f10b6c46-5bb9-4d21-b5b9-010a43e90ac5",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788347067874
+      }
+    ],
+    "8. Adjust status polling scope for all-brand runs": [
+      {
+        "executionId": "f10b6c46-5bb9-4d21-b5b9-010a43e90ac5",
+        "chatSessionId": "sess_bd04afeb-e305-4dfd-9e50-74303a584070",
+        "timestamp": 1788347126977
+      }
+    ]
+  }
+}

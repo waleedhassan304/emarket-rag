@@ -1,0 +1,311 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "Requirements reviewed and approved": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080978284
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080988995
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081016118
+      }
+    ],
+    "Design reviewed and approved": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080978447
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081020521
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081047908
+      }
+    ],
+    "Confirm vector store type: Datastore-backed (`VectorSearchVectorStoreDatastore`) vs plain (`VectorSearchVectorStore`)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080978655
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081052624
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081095919
+      }
+    ],
+    "Dependencies identified and available": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080978785
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081100435
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081130224
+      }
+    ],
+    "Add `google-cloud-aiplatform`, `langchain-google-vertexai`, `google-cloud-storage`, `google-cloud-datastore` to `requirements.txt` (pinned versions)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080978902
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081135223
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081337637
+      }
+    ],
+    "Install dependencies into the environment (`pip install -r requirements.txt`)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979056
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788081342783
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082352352
+      }
+    ],
+    "Append GCP/Vertex config block to `.env.example` (placeholders)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979191
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082361114
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082488787
+      }
+    ],
+    "Append GCP/Vertex config block to `.env` (real values: project `demand-first-commerce`, region `us-central1`, index `6880838324622196736`, endpoint `331584119634919424`, deployed index `demand_first_commerce_depl_1788077466968`, embedding `text-embedding-005`, bucket `demand-first-commerce-rag`)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979303
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082493896
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082596830
+      }
+    ],
+    "Add GCP settings constants + `apply_adc_guard()` call to `pulse/settings/base.py`": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979400
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082611574
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082771373
+      }
+    ],
+    "Create `apps/ai_service/adc.py` (ported ADC guard: `apply_adc_guard`, `_is_usable_key_file`)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979490
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082776234
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082781496
+      }
+    ],
+    "Create `apps/ai_service/connection.py` (Vertex init, embedding model, `VectorSearchVectorStoreDatastore`, dummies, `vector_store_available()`, `search_ids_by_prefix`, `get_storage_client()`, `get_bucket()`)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979636
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788082793326
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083020399
+      }
+    ],
+    "No diagnostics errors on new/modified files": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979737
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083029681
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083053085
+      }
+    ],
+    "`python manage.py check` passes": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979836
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083057711
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083177281
+      }
+    ],
+    "Import smoke test: `from apps.ai_service.connection import vector_store_available, get_bucket` succeeds": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080979946
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083182663
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083228416
+      }
+    ],
+    "Management command path assigns dummies quietly (no ERROR spam on `migrate`/`check`)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080980061
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083235008
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083428338
+      }
+    ],
+    "ADC guard behavior verified (readable key path exported; missing path popped from env)": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080980168
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083433167
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083726854
+      }
+    ],
+    "Credential file `keys/demand-first-commerce-944d56268778.json` referenced by path only — not committed, not printed": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080980266
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788083731401
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788084829940
+      }
+    ],
+    "`.env` is NOT staged/committed": [
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788080980369
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788084834260
+      },
+      {
+        "executionId": "49125e18-b3ea-448e-9fd8-5877b963de54",
+        "chatSessionId": "sess_76163b0d-4932-44ad-bda2-6b367c0a7e89",
+        "timestamp": 1788085019955
+      }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+	"info": {
+		"_postman_id": "pulse-rbac-abac-v2",
+		"name": "Pulse RBAC + ABAC API",
+		"description": "Full RBAC/ABAC endpoints. Run requests 01a then 01b to login, then run rest in order.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{"key": "base_url", "value": "http://localhost/api/v1"},
+		{"key": "access_token", "value": ""},
+		{"key": "mfa_token", "value": ""},
+		{"key": "brand_id", "value": "c5a9c6d0-721b-4902-9e95-989b69615df4"},
+		{"key": "target_user_id", "value": "40e84f20-71a0-469c-b728-7c36ed8c23ca"},
+		{"key": "custom_role_id", "value": ""}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [{"key": "token", "value": "{{access_token}}"}]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {"type": "text/javascript", "exec": ["var token = pm.environment.get('access_token') || pm.collectionVariables.get('access_token');", "if (token) { pm.request.headers.upsert({key: 'Authorization', value: 'Bearer ' + token}); }"]}
+		}
+	],
+	"item": [
+		{
+			"name": "01a - Login (get MFA token)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["var json = pm.response.json();", "pm.test('Status 200', function() { pm.response.to.have.status(200); });", "if (json.mfa_token) { pm.collectionVariables.set('mfa_token', json.mfa_token); pm.environment.set('mfa_token', json.mfa_token); }", "if (json.data && json.data.access) { pm.collectionVariables.set('access_token', json.data.access); }"]}}],
+			"request": {
+				"auth": {"type": "noauth"},
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {"mode": "raw", "raw": "{\n  \"email\": \"brand_owner@pulse.local\",\n  \"password\": \"PulseTest123!\"\n}"},
+				"url": {"raw": "{{base_url}}/auth/login/", "host": ["{{base_url}}"], "path": ["auth", "login", ""]}
+			}
+		},
+		{
+			"name": "01b - MFA Verify (get access token)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["var json = pm.response.json();", "pm.test('Status 200', function() { pm.response.to.have.status(200); });", "if (json.access_token) { pm.environment.set('access_token', json.access_token); }", "if (json.data && json.data.access_token) { pm.environment.set('access_token', json.data.access_token); }", "if (json.data && json.data.access) { pm.environment.set('access_token', json.data.access); }"]}}],
+			"request": {
+				"auth": {"type": "noauth"},
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {"mode": "raw", "raw": "{\n  \"mfa_token\": \"{{mfa_token}}\",\n  \"code\": \"000000\"\n}"},
+				"url": {"raw": "{{base_url}}/auth/mfa/verify/", "host": ["{{base_url}}"], "path": ["auth", "mfa", "verify", ""]}
+			}
+		},
+		{
+			"name": "02 - My Roles (GET /rbac/me/)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });", "var json = pm.response.json();", "pm.test('Has roles', function() { pm.expect(json.roles).to.be.an('array'); });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/me/", "host": ["{{base_url}}"], "path": ["rbac", "me", ""]}
+			}
+		},
+		{
+			"name": "03 - Permission Registry (GET)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });", "pm.test('Returns array', function() { pm.expect(pm.response.json()).to.be.an('array'); });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/permissions/registry/", "host": ["{{base_url}}"], "path": ["rbac", "permissions", "registry", ""]}
+			}
+		},
+		{
+			"name": "04 - User Effective Permissions (GET)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });", "pm.test('Has user_id', function() { pm.expect(pm.response.json().user_id).to.exist; });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/permissions/users/{{target_user_id}}/", "host": ["{{base_url}}"], "path": ["rbac", "permissions", "users", "{{target_user_id}}", ""]}
+			}
+		},
+		{
+			"name": "05 - Grant Permission (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 201 or 403', function() { pm.expect([201,403]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"user_id\": \"{{target_user_id}}\",\n  \"codename\": \"auth.view_group\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/permissions/grant/", "host": ["{{base_url}}"], "path": ["rbac", "permissions", "grant", ""]}
+			}
+		},
+		{
+			"name": "06 - Verify Grant (GET effective perms)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/permissions/users/{{target_user_id}}/", "host": ["{{base_url}}"], "path": ["rbac", "permissions", "users", "{{target_user_id}}", ""]}
+			}
+		},
+		{
+			"name": "07 - Revoke Permission (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"user_id\": \"{{target_user_id}}\",\n  \"codename\": \"auth.view_group\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/permissions/revoke/", "host": ["{{base_url}}"], "path": ["rbac", "permissions", "revoke", ""]}
+			}
+		},
+		{
+			"name": "08 - Assign Role (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 201', function() { pm.response.to.have.status(201); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"user_id\": \"{{target_user_id}}\",\n  \"role_name\": \"brand_admin\",\n  \"brand_account_id\": \"{{brand_id}}\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/assign/", "host": ["{{base_url}}"], "path": ["rbac", "assign", ""]}
+			}
+		},
+		{
+			"name": "09 - Revoke Role (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"user_id\": \"{{target_user_id}}\",\n  \"role_name\": \"brand_admin\",\n  \"brand_account_id\": \"{{brand_id}}\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/revoke/", "host": ["{{base_url}}"], "path": ["rbac", "revoke", ""]}
+			}
+		},
+		{
+			"name": "10 - Create Custom Role (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 201 or 403', function() { pm.expect([201,403]).to.include(pm.response.code); });", "var json = pm.response.json();", "if (json.id) { pm.collectionVariables.set('custom_role_id', json.id); pm.environment.set('custom_role_id', json.id); }"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"name\": \"Content Manager\",\n  \"description\": \"Can manage content\",\n  \"group_names\": [\"brand_staff\"]\n}"},
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/create/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "create", ""]}
+			}
+		},
+		{
+			"name": "11 - List Custom Roles (GET)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", ""]}
+			}
+		},
+		{
+			"name": "12 - Custom Role Detail (GET)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200 or 404', function() { pm.expect([200,404]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/{{custom_role_id}}/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "{{custom_role_id}}", ""]}
+			}
+		},
+		{
+			"name": "13 - Update Custom Role (PATCH)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200 or 404', function() { pm.expect([200,404]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "PATCH",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"name\": \"Senior Content Manager\",\n  \"description\": \"Updated role\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/{{custom_role_id}}/update/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "{{custom_role_id}}", "update", ""]}
+			}
+		},
+		{
+			"name": "14 - Assign Custom Role to User (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 201 or 404', function() { pm.expect([201,404]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"user_id\": \"{{target_user_id}}\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/{{custom_role_id}}/assign/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "{{custom_role_id}}", "assign", ""]}
+			}
+		},
+		{
+			"name": "15 - List Users with Custom Role (GET)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200 or 404', function() { pm.expect([200,404]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/{{custom_role_id}}/users/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "{{custom_role_id}}", "users", ""]}
+			}
+		},
+		{
+			"name": "16 - User Custom Roles (GET)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 200', function() { pm.response.to.have.status(200); });"]}}],
+			"request": {
+				"method": "GET",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/user/{{target_user_id}}/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "user", "{{target_user_id}}", ""]}
+			}
+		},
+		{
+			"name": "17 - Unassign Custom Role (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 204 or 404', function() { pm.expect([204,404]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"user_id\": \"{{target_user_id}}\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/{{custom_role_id}}/unassign/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "{{custom_role_id}}", "unassign", ""]}
+			}
+		},
+		{
+			"name": "18 - Delete Custom Role (DELETE)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 204 or 404', function() { pm.expect([204,404]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "DELETE",
+				"header": [{"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"url": {"raw": "{{base_url}}/rbac/custom-roles/{{custom_role_id}}/delete/", "host": ["{{base_url}}"], "path": ["rbac", "custom-roles", "{{custom_role_id}}", "delete", ""]}
+			}
+		},
+		{
+			"name": "19 - Copy Permissions (POST)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status 201 or 403', function() { pm.expect([201,403]).to.include(pm.response.code); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"source_user_id\": \"{{target_user_id}}\",\n  \"target_user_id\": \"{{target_user_id}}\",\n  \"codenames\": [\"auth.view_group\"]\n}"},
+				"url": {"raw": "{{base_url}}/rbac/permissions/copy/", "host": ["{{base_url}}"], "path": ["rbac", "permissions", "copy", ""]}
+			}
+		},
+		{
+			"name": "20 - Escalation Test (expects 403)",
+			"event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Blocked - 403', function() { pm.response.to.have.status(403); });"]}}],
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-Brand-Account-ID", "value": "{{brand_id}}"}],
+				"body": {"mode": "raw", "raw": "{\n  \"user_id\": \"{{target_user_id}}\",\n  \"role_name\": \"platform_admin\",\n  \"brand_account_id\": \"{{brand_id}}\"\n}"},
+				"url": {"raw": "{{base_url}}/rbac/assign/", "host": ["{{base_url}}"], "path": ["rbac", "assign", ""]}
+			}
+		}
+	]
+}

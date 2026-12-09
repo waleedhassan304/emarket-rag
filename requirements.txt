@@ -1,0 +1,69 @@
+# Combined requirements for single-setup development environment
+# Includes: base + dev + test dependencies
+
+# === Core Framework ===
+Django>=5.1,<6.0
+djangorestframework>=3.15,<4.0
+djangorestframework-simplejwt>=5.3,<6.0
+drf-spectacular>=0.28,<1.0
+django-cors-headers>=4.6,<5.0
+django-filter>=24.0,<25.0
+
+# === Database ===
+psycopg[binary]>=3.2,<4.0
+
+# === Cache & Async ===
+redis>=5.0,<6.0
+celery[redis]>=5.4,<6.0
+django-celery-beat>=2.6,<3.0
+django-celery-results>=2.5,<3.0
+flower>=2.0,<3.0
+
+# === Server ===
+gunicorn>=23.0,<24.0
+# ASGI worker for gunicorn (Infiniti-style). Avoids gevent monkey-patching,
+# which is incompatible with the Vertex AI gRPC client.
+uvicorn[standard]>=0.30,<1.0
+whitenoise>=6.7,<7.0
+
+# === Dev Tools ===
+django-debug-toolbar==4.4.6
+ipython==8.30.0
+
+# === Testing ===
+pytest==8.3.4
+pytest-django==4.9.0
+pytest-cov==6.0.0
+hypothesis==6.119.3
+factory-boy==3.3.1
+
+# === Structured Logging ===
+python-json-logger>=2.0,<3.0
+
+# === Production Server ===
+gevent>=24.2
+
+# === Load Testing ===
+locust>=2.20,<3.0
+
+# === Monitoring (optional) ===
+sentry-sdk==2.19.2
+
+# === Mobile API (WBS-08) ===
+pyotp>=2.9,<3.0
+firebase-admin>=6.5,<7.0
+cryptography>=42.0,<44.0
+
+# === Google Cloud / Vertex AI ===
+# Versions mirror the reference stack (known mutually compatible).
+# langchain-google-vertexai 3.x requires langchain-core 1.x; google-cloud-aiplatform
+# is required by langchain-google-vertexai. Datastore backs the Vertex Vector Search store.
+google-cloud-aiplatform==1.133.0
+# These back langchain-google-vertexai (3.2.4 needs langchain-core>=1.3.2). The
+# `langchain` meta-package is intentionally omitted for security (CVE-2026-55443 /
+# PYSEC-2026-2192); its re-exports live in langchain-core / langchain-text-splitters.
+langchain-core>=1.3.2,<2
+langchain-text-splitters>=1.1.2,<2
+langchain-google-vertexai==3.2.4
+google-cloud-storage==2.19.0
+google-cloud-datastore==2.20.2
