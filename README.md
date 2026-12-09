@@ -139,6 +139,4 @@ Copy `.env.example` to `.env` and configure:
 
 See `.env.example` for all available variables with defaults.
 
-## License
 
-Proprietary — Wertec / Pulse
