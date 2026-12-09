@@ -1,6 +1,6 @@
 # Pulse LMS API
 
-A Django REST Framework application powering the Pulse Loyalty Management System. Built with PostgreSQL, Redis, Celery, and Nginx — fully containerized with Docker Compose.
+A Django REST Framework application powering the Pulse Loyalty Management System. Built with Vertex AI, Vertex Vector Search (vector DB) RAG, GCS, PostgreSQL, Redis, Celery, and Nginx — fully containerized with Docker Compose.
 
 ## Tech Stack
 
